@@ -120,11 +120,24 @@
         color: #a12622;
         font-size: 0.875rem;
     }
+
+    .sr-only{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border-width: 0;
+    }
 </style>
 <body>
     <main class="task-tracker">
         <h2>Task Tracker</h2>
         <form id="task-form">
+            <label for="taskName" class="sr-only">Add Your Task</label>
             <div class="form-group">
                 <input type="text" name="taskName" id="taskName" placeholder="Start writing and press enter to create task" autocomplete="off">
                 <button type="submit" class="btn-submit">
@@ -189,7 +202,8 @@
         if(!deleteBtn) return;
 
         const taskId = deleteBtn.dataset.taskId;
-        if(confirm('คุณต้องการลบงานนี้?')){
+        const taskName = deleteBtn.ariaLabel;
+        if(confirm(taskName)){
             deleteTask(taskId);
             updateStateAndRender();
         }
@@ -349,10 +363,10 @@
         label.textContent = task.name;
 
         const deleteBtn = document.createElement('button');
-        deleteBtn.type = 'submit';
+        deleteBtn.type = 'button';
         deleteBtn.className = 'btn-delete';
         deleteBtn.dataset.taskId = task.id;
-        deleteBtn.setAttribute('aria-label', 'Delete task');
+        deleteBtn.setAttribute('aria-label', `Delete task "${task.name}"`);
         deleteBtn.innerHTML = `
             <span class="delete-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
