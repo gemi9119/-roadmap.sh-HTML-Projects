@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        font-family: "Helvetica", "Arial", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    h2{ margin-bottom: 0.5rem;}
+    p{ margin-bottom: 1rem;}
+    .form-container{
+        display: flex;
+        gap: 0.5rem;
+        font-size: 18px;
+    }
+    #user-input, .input-select, .btn-convert{
+        font-size: inherit;
+        padding: 0.5rem 0.5rem 0.5rem 1rem;
+        border-radius: 8px;
+        border: 1px solid
+    }
+    #user-input{
+        min-width: 5rem;
+        width: 70px;
+        max-width: 136px;
+    }
+    select{
+        appearance: base-select;
+        width: 136px;
+        align-items: center;
+        text-wrap: nowrap;
+        transition: 0.2s;
+    }
+    select:hover,
+    select:focus{
+        background: #f3f2f2;
+    }
+    select::picker-icon{
+        content: 'v';
+        transition: 0.3s rotate;
+    }
+    select:open::picker-icon{
+        rotate: 180deg;
+    }
+    ::picker(select){
+        appearance: base-select;
+        border: none;
+    }
+    option:hover,
+    option:focus {
+        background: #f3f2f2;
+    }
+    option{
+        display: flex;
+        justify-content: flex-start;
+        gap: 10px;
+
+        border: 1px solid;
+        background: white;
+        padding: 10px;
+        transition: 0.2s;
+    }
+    option:first-of-type{
+        border-radius: 8px 8px 0 0;
+    }
+    option:last-of-type{
+        border-radius: 0 0 8px 8px;
+    }
+    option::checkmark {
+        content: "";
+    }
+    
+    .sr-only{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border-width: 0;
+    }
+</style>
+<body>
+    <main id="temperature-converter-app">
+        <h2>Temperature Converter</h2>
+        <p>Enter the temperature, select units and submit.</p>
+        <form id="converter-form">
+            <div class="form-container">
+                <input type="number" name="value" id="user-input" placeholder="0.00">
+                <label for="form-unit" class="sr-only">From Unit</label>
+                <select class="input-select" id="form-unit" name="from-unit">
+                    <option value="">From Unit</option>
+                    <option class="opt-select" value="Fahrenheit">Fahrenheit</option>
+                    <option class="opt-select" value="Celseus">Celseus</option>
+                    <option class="opt-select" value="Kelvin">Kelvin</option>
+                </select>
+                <label for="to-unit" class="sr-only">To Unit</label>
+                <select class="input-select" id="to-unit" name="to-unit">
+                    <option value="">To Unit</option>
+                    <option class="opt-select" value="Fahrenheit">Fahrenheit</option>
+                    <option class="opt-select" value="Celseus">Celseus</option>
+                    <option class="opt-select" value="Kelvin">Kelvin</option>
+                </select>
+                <button type="button" class="btn-convert" disabled>Convert</button>
+            </div>
+        </form>
+        <p id="result" class="result"></p>
+    </main>
+</body>
+</html>
