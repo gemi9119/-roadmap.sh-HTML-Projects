@@ -6,119 +6,335 @@
     <title>Temperature Converter</title>
 </head>
 <style>
-    *{
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+    .custom-dropdown-container {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+        font-family: sans-serif;
     }
-    body{
-        font-family: "Helvetica", "Arial", sans-serif;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    h2{ margin-bottom: 0.5rem;}
-    p{ margin-bottom: 1rem;}
-    .form-container{
-        display: flex;
-        gap: 0.5rem;
-        font-size: 18px;
-    }
-    #user-input, .input-select, .btn-convert{
-        font-size: inherit;
-        padding: 0.5rem 0.5rem 0.5rem 1rem;
-        border-radius: 8px;
-        border: 1px solid
-    }
-    #user-input{
-        min-width: 5rem;
-        width: 70px;
-        max-width: 136px;
-    }
-    select{
-        appearance: base-select;
-        width: 136px;
-        align-items: center;
-        text-wrap: nowrap;
-        transition: 0.2s;
-    }
-    select:hover,
-    select:focus{
-        background: #f3f2f2;
-    }
-    select::picker-icon{
-        content: 'v';
-        transition: 0.3s rotate;
-    }
-    select:open::picker-icon{
-        rotate: 180deg;
-    }
-    ::picker(select){
-        appearance: base-select;
-        border: none;
-    }
-    option:hover,
-    option:focus {
-        background: #f3f2f2;
-    }
-    option{
-        display: flex;
-        justify-content: flex-start;
-        gap: 10px;
 
-        border: 1px solid;
-        background: white;
-        padding: 10px;
-        transition: 0.2s;
+    .custom-select-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background-color: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s;
     }
-    option:first-of-type{
-        border-radius: 8px 8px 0 0;
+
+    /* เมื่อโฟกัสด้วย Keyboard หรือ Click */
+    .custom-select-box:focus,
+    #temp-input:focus,
+    .convert-btn:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
     }
-    option:last-of-type{
-        border-radius: 0 0 8px 8px;
+
+    .arrow-icon {
+        font-size: 10px;
+        color: #6b7280;
+        transition: transform 0.2s;
     }
-    option::checkmark {
-        content: "";
+
+    /* สถานะตอนเปิด */
+    .custom-dropdown-container.open .arrow-icon {
+        transform: rotate(180deg);
     }
-    
-    .sr-only{
+
+    .custom-options-list {
         position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border-width: 0;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        background-color: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        list-style: none;
+        padding: 4px;
+        margin: 0;
+        z-index: 10;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    .custom-options-list[hidden] {
+        display: none;
+    }
+
+    .custom-option {
+        padding: 10px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #374151;
+        transition: background-color 0.1s;
+    }
+
+    /* Hover หรือตอนใช้ Keyboard เลื่อนเลือก (Active/Focus) */
+    .custom-option:hover,
+    .custom-option.focused {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .custom-option.selected {
+        font-weight: bold;
+        color: #2563eb;
+    }
+    .temp-converter-container{
+        display: flex;
+        gap: 8px;
+    }
+    #temp-input{
+        max-width: 4rem;
+        padding: 12px 16px;
+        background-color: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+    }
+    .convert-btn{
+        min-width: 6rem;
+        padding: 12px 16px;
+        background-color: #000;
+        border: 1px solid #000;
+        border-radius: 8px;
+        color: #fff;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .convert-btn:active{
+        transform: scale(0.985);
+    }
+    .convert-btn:disabled{
+        transform: none;
+        cursor: no-drop;
     }
 </style>
 <body>
-    <main id="temperature-converter-app">
-        <h2>Temperature Converter</h2>
-        <p>Enter the temperature, select units and submit.</p>
-        <form id="converter-form">
-            <div class="form-container">
-                <input type="number" name="value" id="user-input" placeholder="0.00">
-                <label for="form-unit" class="sr-only">From Unit</label>
-                <select class="input-select" id="form-unit" name="from-unit">
-                    <option value="">From Unit</option>
-                    <option class="opt-select" value="Fahrenheit">Fahrenheit</option>
-                    <option class="opt-select" value="Celseus">Celseus</option>
-                    <option class="opt-select" value="Kelvin">Kelvin</option>
-                </select>
-                <label for="to-unit" class="sr-only">To Unit</label>
-                <select class="input-select" id="to-unit" name="to-unit">
-                    <option value="">To Unit</option>
-                    <option class="opt-select" value="Fahrenheit">Fahrenheit</option>
-                    <option class="opt-select" value="Celseus">Celseus</option>
-                    <option class="opt-select" value="Kelvin">Kelvin</option>
-                </select>
-                <button type="button" class="btn-convert" disabled>Convert</button>
+    <div class="temp-converter-container">
+        <input type="number" name="temp" id="temp-input" placeholder="0.00" min="0" step="0.25">
+        <div class="custom-dropdown-container">
+            <!-- กำหนด tabindex="0" เพื่อให้กด Tab โฟกัสได้ และใช้ role เป็น combobox -->
+            <div
+            class="custom-select-box"
+            tabindex="0"
+            role="combobox"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+            >
+                <span class="selected-value">From Unit</span>
+                <span class="arrow-icon">▼</span>
             </div>
-        </form>
-        <p id="result" class="result"></p>
-    </main>
+    
+            <ul class="custom-options-list" role="listbox" hidden>
+                <!-- <li class="custom-option" role="option" data-value="Fahrenheit" tabindex="-1">
+                    Fahrenheit
+                </li>
+                <li class="custom-option" role="option" data-value="Celseus" tabindex="-1">
+                    Celseus
+                </li>
+                <li class="custom-option" role="option" data-value="Kelvin" tabindex="-1">
+                    Kelvin
+                </li> -->
+            </ul>
+    
+            <!-- Input ซ่อน สำหรับเก็บค่าส่งฟอร์ม (ถ้าต้องการส่งข้อมูลไป Backend) -->
+            <input type="hidden" name="my_select" class="hiddenInput" value="" />
+        </div>
+    
+        <div class="custom-dropdown-container">
+            <!-- กำหนด tabindex="0" เพื่อให้กด Tab โฟกัสได้ และใช้ role เป็น combobox -->
+            <div
+            class="custom-select-box"
+            tabindex="0"
+            role="combobox"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+            >
+                <span class="selected-value">To Unit</span>
+                <span class="arrow-icon">▼</span>
+            </div>
+    
+            <ul class="custom-options-list" role="listbox" hidden>
+                <!-- <li class="custom-option" role="option" data-value="Fahrenheit" tabindex="-1">
+                    Fahrenheit
+                </li>
+                <li class="custom-option" role="option" data-value="Celseus" tabindex="-1">
+                    Celseus
+                </li>
+                <li class="custom-option" role="option" data-value="Kelvin" tabindex="-1">
+                    Kelvin
+                </li> -->
+            </ul>
+            
+            <!-- Input ซ่อน สำหรับเก็บค่าส่งฟอร์ม (ถ้าต้องการส่งข้อมูลไป Backend) -->
+            <input type="hidden" name="my_select" class="hiddenInput" value="" />
+        </div>
+        <button type="submit" class="convert-btn" disabled>Convert</button>
+    </div>
+
 </body>
 </html>
+<script>
+    class Dropdown {
+        constructor(container){
+            this.container = container;
+            this.selectBox = container.querySelector(".custom-select-box");
+            this.selectedValueText = container.querySelector(".selected-value");
+            this.optionsList = container.querySelector(".custom-options-list");
+            this.hiddenInput = container.querySelector(".hiddenInput");
+
+            this.currentIndex = -1;
+            this.units = ["Fahrenheit", "Celseus", "Kelvin"];
+            this.init();
+        }
+
+        init(){
+            this.selectBox.addEventListener("click", () => {
+                this.toggleDropdown();
+            });
+
+            this.units.forEach((unit) => this.createOption(unit));
+
+            this.optionsList.addEventListener("click", (e) => {
+                const option = e.target.closest(".custom-option");
+                
+                if(option && this.optionsList.contains(option)){
+                    this.selectOption(option);
+                }
+            });
+
+            document.addEventListener("click", (e) => {
+                if(!this.container.contains(e.target)) this.toggleDropdown(false);
+            });
+
+            this.selectBox.addEventListener("keydown", (e) => {
+                const isOpen = !this.optionsList.hasAttribute("hidden");
+                const options = this.getOptions();
+
+                switch (e.key) {
+                    case "Enter":
+                    case " ":
+                        e.preventDefault();
+                        if(!isOpen){
+                            this.toggleDropdown(true);
+                            this.currentIndex = 0;
+                        }else if(this.currentIndex >=0 && options[this.currentIndex]){
+                            this.selectOption(options[this.currentIndex]);
+                        }
+                        this.updateFocus();
+                        break;
+
+                    case "ArrowDown":
+                        e.preventDefault();
+                        if(!isOpen){
+                            this.toggleDropdown(true);
+                            this.currentIndex = 0;
+                        }else{
+                            this.currentIndex = (this.currentIndex + 1) % options.length;
+                        }
+                        this.updateFocus();
+                        break;
+
+                    case "ArrowUp":
+                        e.preventDefault();
+                        if(!isOpen){
+                            this.toggleDropdown(true);
+                            this.currentIndex = options.length - 1;
+                        }else{
+                            this.currentIndex = (this.currentIndex - 1 + options.length) % options.length;
+                        }
+                        this.updateFocus();
+                        break;
+
+                    case "Escape":
+                        e.preventDefault();
+                        this.toggleDropdown(false);
+                        this.currentIndex = -1;
+                        break;
+                }
+            })
+        }
+
+        updateFocus(){
+            this.clearFocus();
+            const options = this.getOptions();
+            
+            if(this.currentIndex >= 0 && this.currentIndex < options.length){
+                options[this.currentIndex].classList.add("focused");
+                options[this.currentIndex].scrollIntoView({ "block" : "nearest" });
+            }
+        }
+
+        selectOption(option){
+            this.getOptions().forEach((opt) => opt.classList.remove("selected"));
+            option.classList.add("selected");
+
+            this.selectedValueText.textContent = option.textContent;
+            this.selectedValueText.style.color = "#374151";
+            this.hiddenInput.value = option.getAttribute("data-value");
+
+            this.toggleDropdown(false);
+            this.selectBox.focus();
+        }
+
+        toggleDropdown(forceState){
+            const isOpen = 
+                forceState !== undefined
+                ? forceState
+                : this.optionsList.hasAttribute("hidden");
+            
+            if(isOpen){
+                document.querySelectorAll(".custom-dropdown-container").forEach((el) => {
+                    if(el !== this.container){
+                        const instance = el.__dropdownInstance;
+                        if(instance) instance.toggleDropdown(false);
+                    }
+                });
+
+                this.container.classList.add("open");
+                this.optionsList.removeAttribute("hidden");
+                this.selectBox.setAttribute("aria-expanded", "true");
+            }else{
+                this.container.classList.remove("open");
+                this.optionsList.setAttribute("hidden", "");
+                this.selectBox.setAttribute("aria-expanded", "false");
+                this.currentIndex = -1;
+                this.clearFocus();
+            }
+        }
+
+        clearFocus(){
+            this.getOptions().forEach((opt) => opt.classList.remove("focused"));
+        }
+
+        getOptions(){
+            return this.optionsList.querySelectorAll(".custom-option");
+        }
+
+        createOption(unit){
+            const option = document.createElement("li");
+            option.className = "custom-option"
+            option.setAttribute("role", "option");
+            option.setAttribute("data-value", unit);
+            option.setAttribute("tab-index", -1);
+            option.textContent = unit;
+
+            this.optionsList.appendChild(option);
+            this.optionsList.removeChild()
+        }
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".custom-dropdown-container").forEach((container) => {
+            container.__dropdownInstance = new Dropdown(container);
+        })
+
+        const tempInput = document.getElementById("temp-input");
+        document.querySelectorAll(".custom-dropdown-container");
+    })
+</script>
